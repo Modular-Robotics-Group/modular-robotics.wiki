@@ -4,12 +4,12 @@ The Visualization program/"vistool" is an interactive graphics tool for viewing 
 [Brief demonstration video](https://www.youtube.com/watch?v=TnAOVXU0Boo)
 
 # Compiling
-The vistool is compiled using Make. Simply run the 'make' command from the /Visualization/ directory. Windows x64 compilation uses the MinGW-g++, which can be obtained using Cygwin. ARM compilation uses clang++ and is currently only tested on Mac M1 devices.
+The vistool is compiled using Make. Simply run the 'make' command from the /Visualization/ directory. Windows x64 compilation uses MinGW-g++, which can be obtained using Cygwin. ARM compilation uses clang++ and is currently only tested on Mac M1 devices.
 
 ## Libraries/Dependencies
 A number of static libraries are compiled directly into the vistool executable.
 * GLFW3 -- For creating windows, establishing OpenGL contexts, and handling user input
-* GLAD -- (header-only) For convenient interfacing with OpenGL drivers (automatic identification of OpenGL function pointers)
+* GLAD -- (header-only) For convenient loading of OpenGL function pointers
 * GLM -- (header-only) Maths library designed for use with OpenGL
 
 # Basic Usage
