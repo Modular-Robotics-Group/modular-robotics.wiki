@@ -75,6 +75,27 @@ The vistool is a C++ application using OpenGL. The entry point is the `main()` f
 5. The Scenario file is loaded (`Scenario.cpp`). The cubes specified in the file are extracted to an ObjectCollection object(`ObjectCollection.cpp`), and the moves are extracted to a MoveSequence object (`MoveSequence.cpp`). The cubes are also registered to the global-object registry (`glob_objects`), which is a hashmap associating integer Cube IDs with their associated Cube objects.
 6. The main loop begins: timing variables are updated, camera speed/position is updated based on user input, animations/moves are dispatched, and all cubes are drawn to the screen.
 
+## Frame Breakdown
+On each frame:
+* User input is processed via the `processInput()` function defined in `userinput.cpp`. This function handles keyboard input: the WASD/QE keys are queried and used to update the camera's speed. 'R' calls `camera.reset()`; P toggles the camera's perspective flag and calls `camera.resetProjMat()`; Esc closes the window, terminating the main loop/ending the program; and spacebar toggles the global animation flag `glob_animate`.
+* If the `readyForNewAnim` boolean (initialized to true) is true, the next move is popped from the loaded Scenario's MoveSequence. The associated Cube is then identified from the global object registry, and the cube's `startAnimation()` method is called with this Move. 
+* The loaded Scenario's ObjectCollection has its `.drawAll()` method called.
+  * The ObjectCollection's shader is invoked. The current time, camera's view matrix, and camera's projection matrix are all passed to the shader.
+  * The ObjectCollection's texture and VAO are bound.
+  * For each object in the Object Collection, the object's `.draw()` method is called.
+    * The model matrix is calculated by translating the object by its position value.
+    * The transform matrix is initialized, scaled by the object's scale, and rotated by the object's cumulative-rotation. 
+    * If the object currently has a Move associated with it, the transform matrix is multiplied by the output of `.processAnimation()`:
+      * A temporary "animation" transform matrix is initialized.
+      * If the Move is a sliding move, a translation matrix is calculated by interpolating between the cube's starting position, ending position, and current animation progress.
+      * If the move is a pivot move, the angle of rotation is calculated based on the current animation progress. The transformation matrix is then pre-translated by the Move's "pre-translation" value; rotated by the current angle, about the Move's rotation axis; and post-translated by the negative of the Move's "pre-translation".
+      * If the animation progress has exceeded 1.0:
+        * The Cube's position is updated to the ending position (calculated by current position + delta position).
+        * The Move object is deleted, and the Cube sets its active Move to NULL.
+        * The `markWhenAnimFinished` bool is set to true, signalling to the main loop that a new move can be fetched and started.
+    * The transformation matrix, model matrix, and color are sent to the shader. (If there is surface normal data available, it is also sent to the shader.)
+    * glDrawElements() is invoked to draw the object to the screen.
+
 ## Camera.hpp
 The Camera class is used to instantiate a singleton-like/global object. It stores the position, speed, orientation, FOV, zoom, and projection-style (perspective vs. orthographic) of the camera; as well as the view- and projection-matrices calculated from this data. On each frame, the camera calls the `.calcViewMat()` method to construct a new view matrix (as the camera's position and orientation may have changed due to user-input). A `.resetProjMat()` method is provided, which updates the projection matrix whenever the perspective, zoom, or FOV is changed (via user input). A `.reset()` method is also available which restores the camera to its default settings (this method is called during construction).
 
