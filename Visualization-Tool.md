@@ -65,3 +65,18 @@ A move entry is structured as:
 
 #### Sliding moves
 Sliding moves can be specified by giving a negative value for the anchor ID. For "combined"/"corner" sliding moves, the value corresponds to the axis of the first slide: -1 for the x-axis, -2 for the y-axis, and -3 for the z-axis. For example: an entry of '8 -3 0 1 -1' encodes a move which will translate module ID 8 +1 in the y direction and -1 in the z direction. Because the anchor ID is set to -3, the z-translation will occur first, followed by the y-translation. 
+
+# Program Structure
+The vistool is a C++ application using OpenGL. The entry point is the `main()` function, defined in `main.cpp`. 
+1. (Before entering main(), a Camera object is instantiated (`Camera.cpp`). This object is stored on the stack and is global to the program. It handles the data and functionality required to create the world view on each frame.)
+2/ In main(): a number of setup functions (defined in `setuputils.cpp`) are executed to create and open a window, establish an OpenGL context, and register callback functions to handle user-input (callback functions defined in `userinput.cpp`). 
+3. Then, the shaders and texture are loaded (`Shader.cpp` and `loadTexture()` defined in `setuputils.cpp`); respectively, these are stored in `/resources/shaders/` and `/resources/textures/`. 
+4. A Vertex-Attribute-Object (VAO) is created (`_createCubeVAO()` in `Cube.cpp`) which stores the vertices of a cube and informs OpenGL how to interpret the vertex data.
+5. The Scenario file is loaded (`Scenario.cpp`). The cubes specified in the file are extracted to an ObjectCollection object(`ObjectCollection.cpp`), and the moves are extracted to a MoveSequence object (`MoveSequence.cpp`). The cubes are also registered to the global-object registry (`glob_objects`), which is a hashmap associating integer Cube IDs with their associated Cube objects.
+6. The main loop begins: timing variables are updated, camera speed/position is updated based on user input, animations/moves are dispatched, and all cubes are drawn to the screen.
+
+## Camera.hpp
+The Camera class is used to instantiate a singleton-like/global object. It stores the position, speed, orientation, FOV, zoom, and projection-style (perspective vs. orthographic) of the camera; as well as the view- and projection-matrices calculated from this data. On each frame, the camera calls the `.calcViewMat()` method to construct a new view matrix (as the camera's position and orientation may have changed due to user-input). A `.resetProjMat()` method is provided, which updates the projection matrix whenever the perspective, zoom, or FOV is changed (via user input). A `.reset()` method is also available which restores the camera to its default settings (this method is called during construction).
+
+## Cube.hpp
+The Cube class is used to create Cube objects, which should be stored in an ObjectCollection (using its `.addObj` method) as well as the global-objects registery (`glob_objects`). A Cube object stores the ID, position, scale, and color of a cube in the scene. It also defines a method for drawing the cube to the scene (`.draw()`), which may call animation-processing methods if the cube is undergoing a movement (`.startAnimation()` and `.processAnimation()`). On each frame, the .draw() method is called; this constructs the transformation and model matrices for the cube (accounting for any active animation), sends them to the shader, and draws the cube to the scene.
