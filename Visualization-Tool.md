@@ -66,7 +66,7 @@ A move entry is structured as:
 #### Sliding moves
 Sliding moves can be specified by giving a negative value for the anchor ID. For "combined"/"corner" sliding moves, the value corresponds to the axis of the first slide: -1 for the x-axis, -2 for the y-axis, and -3 for the z-axis. For example: an entry of '8 -3 0 1 -1' encodes a move which will translate module ID 8 +1 in the y direction and -1 in the z direction. Because the anchor ID is set to -3, the z-translation will occur first, followed by the y-translation. 
 
-# Program Structure
+# Program Structure / Technical Details
 The vistool is a C++ application using OpenGL. The entry point is the `main()` function, defined in `main.cpp`. 
 1. (Before entering main(), a Camera object is instantiated (`Camera.cpp`). This object is stored on the stack and is global to the program. It handles the data and functionality required to create the world view on each frame.)
 2/ In main(): a number of setup functions (defined in `setuputils.cpp`) are executed to create and open a window, establish an OpenGL context, and register callback functions to handle user-input (callback functions defined in `userinput.cpp`). 
@@ -79,4 +79,19 @@ The vistool is a C++ application using OpenGL. The entry point is the `main()` f
 The Camera class is used to instantiate a singleton-like/global object. It stores the position, speed, orientation, FOV, zoom, and projection-style (perspective vs. orthographic) of the camera; as well as the view- and projection-matrices calculated from this data. On each frame, the camera calls the `.calcViewMat()` method to construct a new view matrix (as the camera's position and orientation may have changed due to user-input). A `.resetProjMat()` method is provided, which updates the projection matrix whenever the perspective, zoom, or FOV is changed (via user input). A `.reset()` method is also available which restores the camera to its default settings (this method is called during construction).
 
 ## Cube.hpp
-The Cube class is used to create Cube objects, which should be stored in an ObjectCollection (using its `.addObj` method) as well as the global-objects registery (`glob_objects`). A Cube object stores the ID, position, scale, and color of a cube in the scene. It also defines a method for drawing the cube to the scene (`.draw()`), which may call animation-processing methods if the cube is undergoing a movement (`.startAnimation()` and `.processAnimation()`). On each frame, the .draw() method is called; this constructs the transformation and model matrices for the cube (accounting for any active animation), sends them to the shader, and draws the cube to the scene.
+The Cube class is used to create Cube objects, which should be stored in an ObjectCollection (using its `.addObj` method) as well as the global-objects registery (`glob_objects`). A Cube object stores the ID, position, scale, and color of a cube in the scene. It also defines a method for drawing the cube to the scene (`.draw()`), which may call animation-processing methods if the cube is undergoing a movement (`.startAnimation()` and `.processAnimation()`). On each frame, the .draw() method is called; this constructs the transformation and model matrices for the cube (accounting for any active animation), sends them to the shader, and draws the cube to the scene. `Cube.cpp` also defines `_createCubeVAO()` and contains vertex and surface-normal data for a cube.
+
+## Move.hpp
+The Move class is used to represent movements of Cube objects. A Move object stores the ID of the associated cube, the "anchor direction" the cube should pivot away from, the delta-position of the movement, and a boolean flag indicating whether or not the move is a "sliding" move. Based on this information, the Move object also calculates values for "pre-translation", maximum-angle, and rotation-axis; which are each used by the associated Cube object when the Cube is drawn (specifically, `Cube.processAnimation()` uses this information to construct transformation/model matrices). The Move class defines `.copy()` and `.reverse()` methods, which return new Move objects representing the same move, or the "reversed" move, respectively. A Move should be stored in a MoveSequence.
+
+## MoveSequence.hpp
+The MoveSequence class is effectively a deque of Move objects with additional functionality provided to allow for "undo" operations. The `.pop()` method pops the first Move from the MoveSequence, and stores a copy of the Move in an internal stack (the "undo-stack"). The `.undo()` method pops the top Move on the undo-stack and returns it to the front of the MoveSequence. 
+
+## ObjectCollection.hpp
+The ObjectCollection class is used to conveniently store sets of objects which share the same VAO, texture, and shader. Currently, only one ObjectCollection instance is created when the vistool is run (the set of cubes extracted from the Scenario file). ObjectCollection defines `.drawAll()`, which loads the shader, sends the view- and projection-matrices to the shader, binds the texture and VAO, and finally calls each internal object's `.draw()` method. 
+
+## Scenario.hpp
+The Scenario class is used to load Scenario files. Its constructor takes a filepath to a Scenario file and does some rudimentary string parsing to construct an ObjectCollection and MoveSequence, which can be extracted using `.toObjectCollection` and `.toMoveSequence()`.
+
+## Shader.hpp
+The Shader class is used to load shader source files, compile them, link them, and provide an interface to invoke and send data to the shader. This class is taken from [LearnOpenGL.com](https://learnopengl.com/).
