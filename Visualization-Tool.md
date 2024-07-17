@@ -32,6 +32,11 @@ After compilation, run the program ("main" or "main.exe") from the command-line.
 ## Coordinates
 The vistool operates in a right-handed coordinate system. When the program is launched, the camera is initialized facing the negative-z direction, from a location of x=0, y=0, z>0. In this orientation, the positive-x is towards the right of the screen; positive-y is towards the top of the screen; and positive-z is facing away from the screen (towards you).
 
+## Module ID Convention
+Modules in a scenario file can have any non-negative ID, as long as there are no conflicting IDs. It may be helpful, however, to cleverly assign module IDs such that they encode information on where the module exists in space. One such convention is to concatenate the Z (if applicable), X, and Y coordinate of the metamodule with the (Z), X, and Y coordinate of the module within the metamodule. (However, this approach has the drawback of not allowing negative coordinates for metamodules, so all metamodule coordinates must be translated to be greater than (0, 0, 0).)
+![image](https://github.com/user-attachments/assets/89f4a8c1-a7ca-4ceb-a3a9-fa45b2321f17)
+
+
 ## Structure of a Scenario File
 Scenario files are broken into 3 blocks. Each block contains one or more lines containing comma-separated integer values. Blocks are separated by a blank line. Any text after a double-backslash (//) will be treated as a comment.
 
