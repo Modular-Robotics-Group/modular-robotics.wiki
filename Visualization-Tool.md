@@ -17,13 +17,18 @@ A number of static libraries are compiled directly into the vistool executable.
 After compilation, run the program ("main" or "main.exe") from the command-line. Specify a Scenario file to use by giving the program a command-line argument. (Scenario files must be located in the /Scenarios/ subfolder).
 
 ## Controls
-* Spacebar -- Toggle animation
-* Scroll up/Scroll down -- Zoom in/out
-* W/A/S/D -- Navigate the world (forward/strafe-left/backward/strafe-right)
-* E/D -- Navigate the world (up/down)
-* Right-click -- Hold right-click and move the mouse to look around/change the camera's orientation
-* R -- Reset the camera's orientation to the default location
-* P -- Toggle between perspective (default) and orthographic projection
+* Animation
+  * Spacebar -- Toggle auto-animation
+  * F/B -- Enable [F]orwards/[B]ackwards auto-animation
+  * Up/Down arrow key -- Speed up/Slow down animation
+  * Right/Left arrow key -- Perform a single move (forwards/reverse)
+* Camera
+  * W/A/S/D -- Navigate the world (forward/strafe-left/backward/strafe-right)
+  * E/D -- Navigate the world (up/down)
+  * Right-click -- Hold right-click and move the mouse to look around/change the camera's orientation
+  * Scroll up/Scroll down -- Zoom in/out
+  * R -- Reset the camera's orientation to the default location
+  * P -- Toggle between perspective (default) and orthographic projection
 
 # Scenarios
 ![bzCTPjS](https://github.com/user-attachments/assets/d7459b03-1998-4a66-b1f4-2bce85069fca)
