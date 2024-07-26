@@ -6,6 +6,10 @@ The Visualization program/"vistool" is an interactive graphics tool for viewing 
 # Compiling
 The vistool is compiled using Make. Simply run the 'make' command from the /Visualization/ directory. Windows x64 compilation uses MinGW-g++, which can be obtained using Cygwin. ARM compilation uses clang++ and is currently only tested on Mac M1 devices.
 
+Make for Windows can be [acquired here](https://gnuwin32.sourceforge.net/packages/make.htm).
+
+To get the MinGW-g++ distribution needed for compilation, download the Cygwin Setup file [from here](https://cygwin.com/install.html). Run it and install the 'mingw64-x86_64-gcc-core' and 'mingw64-x86_64-gcc-g++' packages. Nominally, these will install to 'C:/cygwin64/bin'. Add this directory to your system's environment variables.
+
 ## Libraries/Dependencies
 A number of static libraries are compiled directly into the vistool executable.
 * GLFW3 -- For creating windows, establishing OpenGL contexts, and handling user input
