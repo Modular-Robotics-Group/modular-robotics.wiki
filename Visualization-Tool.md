@@ -16,6 +16,9 @@ A number of static libraries are compiled directly into the vistool executable.
 * GLAD -- (header-only) For convenient loading of OpenGL function pointers
 * GLM -- (header-only) Maths library designed for use with OpenGL
 
+## Build troubleshooting
+Precompiled binaries for GLFW3 are included in the visualization program and statically linked into the main program. On Windows, this file is /Visualization/lib/win64/libglfw3.a. This library links against the MinGW-w64 runtime. If you would like to build the program using another compiler, GLFW hosts [other precompiled binaries, as well as source files to build your own binaries](https://www.glfw.org/download.html). 
+
 # Basic Usage
 ## Running the Program
 After compilation, run the program ("main" or "main.exe") from the command-line. Specify a Scenario file to use by giving the program a command-line argument. (Scenario files must be located in the /Scenarios/ subfolder).
