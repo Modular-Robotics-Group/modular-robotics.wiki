@@ -53,15 +53,12 @@ The project is organized as follows:
 
 ### Usage
 
-#### Controls
+### Controls
 
 - **Layer Controls**:
   - `+1 Layer`: Move up one layer.
   - `-1 Layer`: Move down one layer.
   - `Highlight Layer`: Highlight the current layer.
-
-- **Shape Controls**:
-  - `Switch to Hexagon`: Switch the tiling shape to hexagon.
 
 - **Color Controls**:
   - `Red`: Change the color to red.
@@ -70,4 +67,17 @@ The project is organized as follows:
 
 - **Export Options**:
   - `Export to JSON`: Export the current design to a JSON file.
-  - `Export to Scene`: Export the current design to a scene file.
+  - `Export to .OBJ`: Export the current design to an Object file.
+
+- **Import Options**:
+  - `Import from JSON`: Import a design from a JSON file.
+
+### Supported Shapes
+
+- **Cube**: Standard 3D cube shape.
+- **Hexagon**: Hexagonal tiling shape.
+- **Rhombic Dodecahedron**: A polyhedron with 12 rhombic faces, also known as a rhombdod.
+
+### Static Modules
+
+The application supports static modules, allowing you to create designs with fixed, non-movable elements.
