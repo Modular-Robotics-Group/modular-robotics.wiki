@@ -42,7 +42,7 @@ Movesets are defined in JSON files using the following format:
   ]
 }
 ```
-Every moveset included in the Moves directory can be used by the search program. The Moves-Disabled directory exists as a way to conveniently disable movesets. The example shown above enables the pathfinder to use a basic pivot move and a corner pivot move. For more details on move definitions see [PAGE NOT YET ADDED](https://github.com/gShahr/modular-robotics/wiki).
+Every moveset included in the Moves directory can be used by the search program. The Moves-Disabled directory exists as a way to conveniently disable movesets. The example shown above enables the pathfinder to use a basic pivot move and a corner pivot move. For more details on move definitions see [Move Definitions](https://github.com/gShahr/modular-robotics/wiki/Move-Definitions).
 
 ### State definitions
 The initial and final states of a configuration of module are defined in terms of modules, their positions, their properties, and whether or not they are static. Examples of initial and final state definitions can be found in docs/examples, the following examples are very simple but should be sufficient to explain how the definitions work. The recommended way to set up an initial and final state is to use the [3D Tiler](https://github.com/gShahr/modular-robotics/wiki/3D-Tiler)'s export to JSON feature.
