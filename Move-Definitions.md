@@ -51,8 +51,8 @@ The `def` array contains all the info needed to tell the [Pathfinder](https://gi
 * `x` Space with no module
 * ` ` Space that doesn't need to be checked
 
-### move/permGen
+### move/permGen:
 The `permGen` value will generate $n!*2^n$ moves from a single definition if set to true, where $n$ is the (possibly promoted) order of the move. This way you don't have to have a separate definition for every different orientation of a move.
 
-### move/animSeq
+### move/animSeq:
 The `animSeq` array contains a sequence of animation definitions to make exporting to the [Visualizer](https://github.com/gShahr/modular-robotics/wiki/Visualization-Tool) easy. Something worth noting is that in move definitions, the origin is in the top left, not the bottom left, so positive-y is downwards.
