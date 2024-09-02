@@ -4,7 +4,7 @@ Welcome to the 3D Tiler project! This wiki provides comprehensive documentation 
 
 ---
 
-#### Table of Contents
+# Table of Contents
 1. Introduction
 2. [Getting Started](#getting-started)
 3. [Project Structure](#project-structure)
@@ -14,7 +14,7 @@ Welcome to the 3D Tiler project! This wiki provides comprehensive documentation 
 
 ---
 
-### Introduction
+# Introduction
 
 3D Tiler is a web-based application designed to create and manipulate 3D tiling patterns. It supports various shapes and provides tools to export the designs in different formats.
 
@@ -51,9 +51,9 @@ The project is organized as follows:
 - **index.html**: The main HTML file that includes all necessary scripts and styles.
 - **src/**: Contains all JavaScript files for different functionalities.
 
-### Usage
+# Usage
 
-### Controls
+# Controls
 
 - **Layer Controls**:
   - `+1 Layer`: Move up one layer.
@@ -72,12 +72,12 @@ The project is organized as follows:
 - **Import Options**:
   - `Import from JSON`: Import a design from a JSON file.
 
-### Supported Shapes
+# Supported Shapes
 
 - **Cube**: Standard 3D cube shape.
 - **Hexagon**: Hexagonal tiling shape.
 - **Rhombic Dodecahedron**: A polyhedron with 12 rhombic faces, also known as a rhombdod.
 
-### Static Modules
+# Static Modules
 
 The application supports static modules, allowing you to create designs with fixed, non-movable elements.
