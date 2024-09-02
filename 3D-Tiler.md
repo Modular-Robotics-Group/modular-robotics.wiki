@@ -1,4 +1,4 @@
-### 3D Tiler Wiki
+# 3D Tiler Wiki
 
 Welcome to the 3D Tiler project! This wiki provides comprehensive documentation to help you understand, use, and contribute to the 3D Tiler project.
 
