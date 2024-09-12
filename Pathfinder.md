@@ -47,9 +47,11 @@ Every moveset included in the Moves directory can be used by the search program.
 ### State definitions
 The initial and final states of a configuration of module are defined in terms of modules, their positions, their properties, and whether or not they are static. Examples of initial and final state definitions can be found in docs/examples, the following examples are very simple but should be sufficient to explain how the definitions work. The recommended way to set up an initial and final state is to use the [3D Tiler](https://github.com/gShahr/modular-robotics/wiki/3D-Tiler)'s export to JSON feature.
 ***
-Initial State Definition:
+#### Initial State Definition:
 ```JSON
 {
+  "name": "Blue Corner Move"
+  "description": "Attempts to move the blue module around a corner of the black module."
   "order": 3,
   "axisSize": 5,
   "modules": [
@@ -74,9 +76,9 @@ Initial State Definition:
   ]
 }
 ```
-The `order` and `axisSize` variables are used to set the size of the lattice in the search, it's important to make sure that the axis size is large enough to allow modules to move around. The `modules` array holds data corresponding to modules in a configuration, including their position, whether or not they are static ("static" modules may not move during the course of the search), and their properties (currently "colorProperty" is the only implemented property, but in future this could include things like orientation).
+The `order` and `axisSize` variables are used to set the size of the lattice in the search, it's important to make sure that the axis size is large enough to allow modules to move around. The `modules` array holds data corresponding to modules in a configuration, including their position, whether or not they are static ("static" modules may not move during the course of the search), and their properties (currently "colorProperty" is the only implemented property, but in future this could include things like orientation). The `name` and `description` variables are optional, but if defined will be used in the generation of an output scenario (.scen) file.
 ***
-Final State Definition:
+#### Final State Definition:
 ```JSON
 {
   "order": 3,
@@ -95,3 +97,31 @@ Final State Definition:
 }
 ```
 The final state definition doesn't need to specify any static modules that were present in the initial definition since it's given that those modules will not move, although if they are specified in the final state it won't cause any issues.
+
+### Compiling
+#### CMake
+To compile using CMake, first make sure that you have installed the [dependencies](https://github.com/gShahr/modular-robotics/wiki/Pathfinder/_edit#dependencies). Once the dependencies are installed, navigate to the root directory of the project; The CMakeLists.txt file should be present here. To keep things tidy, it is recommended that you create a separate build directory.
+```bash
+$ mkdir ./cmake-build
+```
+Once a build directory has been created, specify the current working directory as the source directory and the newly created directory as the build directory.
+```bash
+$ cmake -S . -B ./cmake-build
+```
+The executable can now be built like so:
+```bash
+$ cmake --build ./cmake-build --target Pathfinder
+```
+#### Makefile
+If you are on Windows, it may be possible to utilize the provided makefile to build an executable. To do so simply run `make` in the pathfinder directory.
+
+### Running
+#### Command Line Arguments
+The pathfinder can utilize several command line arguments. Though no arguments are technically required, it is recommended to at least use `-I` and `-F` as otherwise the program itself will prompt you for paths to the state definitions, and you can't use tab to auto-complete path names at that point. The command line arguments are as follows:
+ - `-i` Force ignore properties
+ - `-I <Path>` Specify the file to use for the initial state definition
+ - `-F <Path>` Specify the file to use for the final state definition
+ - `-e <Path>` Specify the scenario file to be exported
+ - `-a <Path>` Specify the analysis file to be exported
+#### Execution
+To run the program, simply navigate to your build directory (if built using CMake) or to the pathfinder directory (if built using the makefile) and run `./Pathfinder`, with as many command line arguments as necessary. At this point the program is fairly hands-off, it'll perform a search of adjacent configurations until it either reaches the desired state as defined by the final state file or exhausts the BFS tree (meaning the desired state cannot be reached given the defined moves). If a path to the desired state was found, a scenario file will be produced to be displayed by the [Visualizer](https://github.com/gShahr/modular-robotics/wiki/Visualization-Tool).
