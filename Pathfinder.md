@@ -54,6 +54,7 @@ The initial and final states of a configuration of module are defined in terms o
   "description": "Attempts to move the blue module around a corner of the black module."
   "order": 3,
   "axisSize": 5,
+  "tensorPadding": 5,
   "modules": [
     {
       "position": [2, 2, 2],
@@ -73,10 +74,13 @@ The initial and final states of a configuration of module are defined in terms o
         }
       }
     }
+  ],
+  "boundaries": [
+    [2, 3, 2]
   ]
 }
 ```
-The `order` and `axisSize` variables are used to set the size of the lattice in the search, it's important to make sure that the axis size is large enough to allow modules to move around. The `modules` array holds data corresponding to modules in a configuration, including their position, whether or not they are static ("static" modules may not move during the course of the search), and their properties (currently "colorProperty" is the only implemented property, but in future this could include things like orientation). The `name` and `description` variables are optional, but if defined will be used in the generation of an output scenario (.scen) file.
+The `order` and `axisSize` variables are used to set the size of the lattice in the search, it's important to make sure that the axis size is large enough to allow modules to move around. The `modules` array holds data corresponding to modules in a configuration, including their position, whether or not they are static ("static" modules may not move during the course of the search), and their properties (currently "colorProperty" is the only implemented property, but in future this could include things like orientation). The `name` and `description` variables are optional, but if defined will be used in the generation of an output scenario (.scen) file. The `boundaries` array holds coordinates which modules are forbidden from entering, while the `tensorPadding` variable determines how much padding should surround the lattice. `tensorPadding` should be set to the maximum distance a module can move in a single step, as this will allow bounds-checking to be skipped which improves search performance greatly. Both the `boundaries` and `tensorPadding` elements are optional, in their absence a default padding of 5 will be used.
 ***
 #### Final State Definition:
 ```JSON
