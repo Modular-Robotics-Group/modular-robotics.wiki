@@ -6,7 +6,7 @@ The pathfinder program (also referred to as the search program or BFS program) i
 * [Boost](https://www.boost.org/users/download/) (Used for hashing collections)
 
 ## Usage
-Prior to running the program, JSON files will be needed to define moves that modules can make and the initial and final states.
+Prior to running the program, JSON files will be needed to define moves that modules can make and the initial and final states. A couple move definitions are included in the repository and can be found in the Moves and Moves-Disabled directories.
 
 ### Move Definitions
 Movesets are defined in JSON files using the following format:
