@@ -1,6 +1,8 @@
 # Overview
 The Visualization program/"vistool" is an interactive graphics tool for viewing reconfiguration sequences of modular robots.
 
+**This tool is no longer under development. ** It has been superceded by [WebVis, a browser-based visualization tool.](https://github.com/gShahr/modular-robotics/wiki/WebVis).
+
 [Brief demonstration video](https://www.youtube.com/watch?v=TnAOVXU0Boo)
 
 # Compiling
