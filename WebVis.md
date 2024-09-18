@@ -37,7 +37,7 @@ Scenario files are separated into 4 "blocks". Blocks are separated by a single b
 
 'Mover ID' refers to which module should move. 'Anchor Direction Code' is an important specifier which determines *how* the module will move. 
 
-Empty lines 
+Block 4 is the final block; empty lines will not begin a new block. Instead, empty lines delineate "checkpoints". During animation playback, all moves within a checkpoint sub-block will be played sequentially; when a new checkpoint is reached, animation will automatically pause (unless the "Auto-Animate" setting is enabled).
 
 ## Anchor Direction Codes
 At any point, every module in a valid configuration must be physically connected to at least one other module (via a shared face). Moving a module requires pivoting it about an edge of one of these "anchor" modules. When specifying a move definition in Block 4, the *direction* from the moving module to an anchor module must be given, in the form of an **Anchor Direction Code**. (This is necessary because delta-position alone is not enough to disambiguate how a module should move to its target position.)
