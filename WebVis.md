@@ -18,5 +18,9 @@ Additional controls are provided in the GUI:
 6. Example Scenario Loaders - Buttons to load example Scenarios to demonstrate the tool's functionality.
 
 # Scenarios
-![bzCTPjS](https://github.com/user-attachments/assets/d7459b03-1998-4a66-b1f4-2bce85069fca)
-"Scenarios" are pre-specified configurations of modular robots and their moves. They are stored in "Scenario Files" typically suffixed with .scen. 
+"Scenarios" are pre-specified configurations of modular robots and their moves. They are ordinary text files which follow a strict specification.
+
+## Scenario File Specification
+Scenario files are separated into 4 "blocks". Blocks are separated by a single blank line. Each block has one "entry" per line.
+1. The first block contains metadata about the Scenario. It is exactly 3 entries (lines) long. Line 1 and 2 contain, respectively, a name and description for the Scenario; these can be any non-empty string. Line 3 must be either the text **CUBE** or **RHOMBIC_DODECAHEDRON**: this declares what type of module will be used for the Scenario.
+2. 
