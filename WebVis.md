@@ -46,7 +46,7 @@ For example: consider a cube module 'C' at <0, 0, 1>, anchored to a cube module 
 
 {C's id}, 6, 0, 1, -1
 
-**Rhombic dodecahedrons** follow the same pattern, but use 2-digit Anchor Direction Codes, as the direction from any module to its anchor is 2-dimensional.
+**Rhombic dodecahedrons** follow the same pattern, but use 2-digit Anchor Direction Codes, as the direction from any Rhombic Dodecahedron module to an anchor must be have components in exactly 2 axes.
 
 For example: a rhombic dodecahedron module 'R' at <0, -1, 1> is anchored to another rhombic dodecahedron module 'A' at <0, 0, 0>. 'R' wishes to pivot about 'A' to reach some target location. The direction from 'R' to 'A' is <0, 1, -1>, which is in the *positive-y, negative-z* direction; so, its anchor direction code is 26 ('2' for positive-y, '6' for negative-z).
 
