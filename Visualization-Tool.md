@@ -1,9 +1,7 @@
 # Overview
-The Visualization program/"vistool" is an interactive graphics tool for viewing reconfiguration sequences of modular robots.
+The Visualization program/"vistool" is an interactive graphics tool for viewing reconfiguration sequences of modular robots. [See here](https://www.youtube.com/watch?v=TnAOVXU0Boo) for a brief demonstration video.
 
-**This tool is no longer under development. ** It has been superceded by [WebVis, a browser-based visualization tool.](https://github.com/gShahr/modular-robotics/wiki/WebVis).
-
-[Brief demonstration video](https://www.youtube.com/watch?v=TnAOVXU0Boo)
+**This tool is no longer under development.** It has been superceded by [WebVis, a browser-based visualization tool.](https://github.com/gShahr/modular-robotics/wiki/WebVis).
 
 # Compiling
 The vistool is compiled using Make. Simply run the 'make' command from the /Visualization/ directory. Windows x64 compilation uses MinGW-g++, which can be obtained using Cygwin. ARM compilation uses clang++ and is currently only tested on Mac M1 devices.
