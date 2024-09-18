@@ -22,5 +22,20 @@ Additional controls are provided in the GUI:
 
 ## Scenario File Specification
 Scenario files are separated into 4 "blocks". Blocks are separated by a single blank line. Each block has one "entry" per line.
-1. The first block contains metadata about the Scenario. It is exactly 3 entries (lines) long. Line 1 and 2 contain, respectively, a name and description for the Scenario; these can be any non-empty string. Line 3 must be either the text **CUBE** or **RHOMBIC_DODECAHEDRON**: this declares what type of module will be used for the Scenario.
-2. 
+1. Block 1 contains metadata about the Scenario. It is exactly 3 entries (lines) long. Line 1 and 2 contain, respectively, a name and description for the Scenario; these can be any non-empty string. Line 3 must be either the text **CUBE** or **RHOMBIC_DODECAHEDRON**: this declares what type of module will be used for the Scenario.
+2. Block 2 contains "Group" definitions. Each module must be a part of exactly one Group, which defines the module's color and size. A Group definition consists of 5 comma-separated integer values in the following format:
+
+{Group ID}, {Red value 0-255}, {Green value 0-255}, {Blue value 0-255}, {Size 0-100}
+
+3. Block 3 defines the starting location of each module, as well as the group to which each module belongs. A module entry consists of 5 comma-separated integer values in the following format:
+
+{Module ID}, {Group ID}, {X location}, {Y location}, {Z location}
+
+4. Block 4 defines the sequence of moves the modules will follow when animating the Scenario. A move entry consists of 5 comma-separated integer values in the following format:
+
+{Mover ID}, {Anchor Direction Code}, {Delta X}, {Delta X}, {Delta Z}
+
+'Mover ID' refers to which module should move. 'Anchor Direction Code' is an important specifier which determines *how* the module will move. 
+
+### Anchor Direction Codes
+asdf
