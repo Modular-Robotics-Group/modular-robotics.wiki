@@ -51,23 +51,29 @@ For example: consider a cube module 'C' at <0, 0, 1>, anchored to a cube module 
 For example: a rhombic dodecahedron module 'R' at <0, -1, 1> is anchored to another rhombic dodecahedron module 'A' at <0, 0, 0>. 'R' wishes to pivot about 'A' to reach some target location. The direction from 'R' to 'A' is <0, 1, -1>, which is in the *positive-y, negative-z* direction; so, its anchor direction code is 26 ('2' for positive-y, '6' for negative-z).
 
 ### Anchor Direction Code Table
-| Anchor Direction Code | Anchor Direction |  Comments  |
-|-----------------------|------------------|------------|
-| 1                     | < 1,  0,  0>        | +x (Cube)   |
-| 2                     | < 0,  1,  0>        | +y (Cube)   |
-| 3                     | < 0,  0,  1>        | +z (Cube)   |
-| 4                     | <-1,  0,  0>        | -x (Cube)   |
-| 5                     | < 0, -1,  0>        | -y (Cube)   |
-| 6                     | < 0,  0, -1>        | -z (Cube)   |
-| 12                    | < 1,  1,  0>        | +x, +y (RD) |
-| 15                    | < 1, -1,  0>        | +x, -y (RD) |
-| 42                    | <-1,  1,  0>        | -x, +y (RD) |
-| 45                    | <-1, -1,  0>        | -x, -y (RD) |
-| 13                    | < 1,  0,  1>        | +x, +z (RD) |
-| 16                    | < 1,  0, -1>        | +x, -z (RD) |
-| 43                    | <-1,  0,  1>        | +x, -z (RD) |
-| 46                    | <-1,  0, -1>        | -x, -z (RD) |
-| 23                    | < 0,  1,  1>        | +y, +z (RD) |
-| 26                    | < 0,  1, -1>        | +y, -z (RD) |
-| 53                    | < 0, -1,  1>        | -y, +z (RD) |
-| 56                    | < 0, -1, -1>        | -y, -z (RD) |
+```
+| Anchor Direction Code |  Anchor Direction  |    Comments   |
+|-----------------------|--------------------|---------------|
+|          -3           |         N/A        | z-first Slide |
+|          -2           |         N/A        | y-first Slide |
+|          -1           |         N/A        | x-first Slide |
+|          0            |         N/A        |  Direct Slide |
+|          1            |    < 1,  0,  0>    |   +x (Cube)   |
+|          2            |    < 0,  1,  0>    |   +y (Cube)   |
+|          3            |    < 0,  0,  1>    |   +z (Cube)   |
+|          4            |    <-1,  0,  0>    |   -x (Cube)   |
+|          5            |    < 0, -1,  0>    |   -y (Cube)   |
+|          6            |    < 0,  0, -1>    |   -z (Cube)   |
+|          12           |    < 1,  1,  0>    |  +x, +y (RD)  |
+|          15           |    < 1, -1,  0>    |  +x, -y (RD)  |
+|          42           |    <-1,  1,  0>    |  -x, +y (RD)  |
+|          45           |    <-1, -1,  0>    |  -x, -y (RD)  |
+|          13           |    < 1,  0,  1>    |  +x, +z (RD)  |
+|          16           |    < 1,  0, -1>    |  +x, -z (RD)  |
+|          43           |    <-1,  0,  1>    |  +x, -z (RD)  |
+|          46           |    <-1,  0, -1>    |  -x, -z (RD)  |
+|          23           |    < 0,  1,  1>    |  +y, +z (RD)  |
+|          26           |    < 0,  1, -1>    |  +y, -z (RD)  |
+|          53           |    < 0, -1,  1>    |  -y, +z (RD)  |
+|          56           |    < 0, -1, -1>    |  -y, -z (RD)  |
+```
