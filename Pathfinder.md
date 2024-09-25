@@ -119,6 +119,14 @@ $ cmake --build ./cmake-build --target Pathfinder
 #### Makefile
 If you are on Windows, it may be possible to utilize the provided makefile to build an executable. To do so simply run `make` in the pathfinder directory.
 
+### Compiling Properties
+Module properties are compiled separately as shared libraries and dynamically linked at runtime. This section will describe how to build the color property. For instructions on how to build your own custom properties, see ADD LINK HERE.
+#### CMake
+After CMake is set up as described in the [previous section](https://github.com/gShahr/modular-robotics/wiki/Pathfinder/#Compiling), the color property can be built:
+```bash
+$ cmake --build ./cmake-build --target ColorPropertyLib
+```
+
 ### Running
 #### Command Line Arguments
 The pathfinder can utilize several command line arguments. Though no arguments are technically required, it is recommended to at least use `-I` and `-F` as otherwise the program itself will prompt you for paths to the state definitions, and you can't use tab to auto-complete path names at that point. The command line arguments are as follows:
