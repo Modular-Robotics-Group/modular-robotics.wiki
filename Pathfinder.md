@@ -104,7 +104,7 @@ The final state definition doesn't need to specify any static modules that were 
 
 ### Compiling
 #### CMake
-To compile using CMake, first make sure that you have installed the [dependencies](https://github.com/gShahr/modular-robotics/wiki/Pathfinder/_edit#dependencies). Once the dependencies are installed, navigate to the root directory of the project; The CMakeLists.txt file should be present here. To keep things tidy, it is recommended that you create a separate build directory.
+To compile using CMake, first make sure that you have installed the [dependencies](https://github.com/gShahr/modular-robotics/wiki/Pathfinder/#dependencies). Once the dependencies are installed, navigate to the root directory of the project; The CMakeLists.txt file should be present here. To keep things tidy, it is recommended that you create a separate build directory.
 ```bash
 $ mkdir ./cmake-build
 ```
