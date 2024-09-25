@@ -1,0 +1,1 @@
+TODO: Describe how to make, compile, and connect custom module properties
