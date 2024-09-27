@@ -1,9 +1,17 @@
 # Pathfinder
 The pathfinder program (also referred to as the search program or BFS program) is responsible for finding the shortest path between an initial configuration of modules to a final desired configuration, given a set of moves that individual modules can make. The initial and desired states can be set up in the [3D Tiler](https://github.com/gShahr/modular-robotics/wiki/3D-Tiler), and once a path has been found the route can be exported to a .scen file to be used in the [Visualizer](https://github.com/Modular-Robotics-Group/modular-robotics/wiki/WebVis).
 
+## Features
+* Find the shortest path between two configurations in either 2D or 3D space
+  * Can also be used to determine if such a path even exists.
+* Custom move definitions
+* Module properties
+  * Properties such as color can be applied to modules, allowing for cases with more complex restrictions to be examined.
+* Support for cube and rhombic dodecahedron modules
+
 ## Dependencies
 * [Nlohmann's JSON library](https://github.com/nlohmann/json) (JSON Handling)
-* [Boost](https://www.boost.org/users/download/) (Used for hashing collections)
+* [Boost](https://www.boost.org/users/download/) (Used for dynamically linking properties)
 
 ## Usage
 Prior to running the program, JSON files will be needed to define moves that modules can make and the initial and final states. A couple move definitions are included in the repository and can be found in the Moves and Moves-Disabled directories.
