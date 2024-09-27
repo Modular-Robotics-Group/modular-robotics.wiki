@@ -1,5 +1,5 @@
 # Overview
-WebVis is an interactive graphics tool for viewing reconfiguration sequences of modular robots entirely within the browser. The public version of the tool can be [accessed here](https://gshahr.github.io/modular-robotics/WebVis/index.html).
+WebVis is an interactive graphics tool for viewing reconfiguration sequences of modular robots entirely within the browser. The public version of the tool can be [accessed here](https://Modular-Robotics-Group.github.io/modular-robotics/WebVis/index.html).
 
 # Usage and Controls
 The 3D environment is navigable using "Orbit" controls:
