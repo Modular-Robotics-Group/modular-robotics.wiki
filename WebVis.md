@@ -123,3 +123,24 @@ RHOMBIC_DODECAHEDRON
 2, 23,  -1,  0,  1
 2, 12,   1,  0,  1
 ```
+
+# Exporting SVGs
+The program supports rendering to SVG. Pressing **Shift+M** will toggle between WebGL and SVG rendering modes. Pressing **Shift+P** will log the object to the console (a canvas object if in WebGL mode, or an SVG object if in SVG mode).
+
+The Three.js SVGRenderer used internally is a proof-of-concept renderer. Manual post-processing may be required to clean up the SVG.
+
+## Recommended Workflow
+1. Open a scenario file and navigate to the desired camera position and angle.
+2. Press Shift+M to enter SVG rendering mode.
+3. Press Shift+P to log the SVG object to the console window.
+4. Open the console window (the shortcut for this is typically F12, but it may depend on your browser).
+5. Right click the SVG output and click "Copy Object" (exact verbiage may depend on browser).
+6. Open a text editor and paste the SVG output into the editor. Save the file as a .SVG file.
+7. Load the SVG file into an editing program such as Inkscape (free and open-source).
+8. Perform any desired edits.
+
+Useful tools and tips for cleanup in Inkscape:
+1. Edit->'Resize Page to Selection' -- The SVG canvas, by default, will typically be much larger than required. Select all elements and use this option to resize the canvas.
+2. 'Layers and Objects' window. This window allows you to group different paths, or temporarily hide paths so they don't get in the way of the paths you're trying to work on.
+2. Path->'Union'. for combining multiple paths into one. The SVG renderer cannot render quads, so quads are rendered as triangles; selecting the two triangles and using this tool will combine them into a quad.
+3. 'Shape Builder Tool'. Selecting a number of paths and then clicking the 'Shape Builder Tool' will allow you to selectively combine the paths into the desired configuration; so you can trim undesired edges, combine triangles, and fix occlusion issues.
