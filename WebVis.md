@@ -127,7 +127,7 @@ RHOMBIC_DODECAHEDRON
 # Exporting SVGs
 The program supports rendering to SVG. Pressing **Shift+M** will toggle between WebGL and SVG rendering modes. Pressing **Shift+P** will log the object to the console (a canvas object if in WebGL mode, or an SVG object if in SVG mode).
 
-The Three.js SVGRenderer used internally is a proof-of-concept renderer. Manual post-processing may be required to clean up the SVG.
+The Three.js SVGRenderer used internally is a proof-of-concept renderer with a number of quirks and bugs. Manual post-processing may be required to clean up the SVG.
 
 ## Recommended Workflow
 1. Open a scenario file and navigate to the desired camera position and angle.
