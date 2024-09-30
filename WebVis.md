@@ -131,7 +131,7 @@ The Three.js SVGRenderer used internally is a proof-of-concept renderer with a n
 
 ## Recommended Workflow
 1. Open a scenario file and navigate to the desired camera position and angle.
-2. Press Shift+M to enter SVG rendering mode.
+2. Press Shift+M to enter SVG rendering mode. (In some cases, this may cause the colors to render incorrectly. Toggling the 'Fullbright' setting may help alleviate this.)
 3. Press Shift+P to log the SVG object to the console window.
 4. Open the console window (the shortcut for this is typically F12, but it may depend on your browser).
 5. Right click the SVG output and click "Copy Object" (exact verbiage may depend on browser).
