@@ -144,3 +144,5 @@ Useful tools and tips for cleanup in Inkscape:
 2. 'Layers and Objects' window. This window allows you to group different paths, or temporarily hide paths so they don't get in the way of the paths you're trying to work on.
 2. Path->'Union'. for combining multiple paths into one. The SVG renderer cannot render quads, so quads are rendered as triangles; selecting the two triangles and using this tool will combine them into a quad.
 3. 'Shape Builder Tool'. Selecting a number of paths and then clicking the 'Shape Builder Tool' will allow you to selectively combine the paths into the desired configuration; so you can trim undesired edges, combine triangles, and fix occlusion issues.
+
+[Click here](https://www.youtube.com/watch?v=KXk2geMqiJg) for a reference video on how to export and cleanup an SVG.
