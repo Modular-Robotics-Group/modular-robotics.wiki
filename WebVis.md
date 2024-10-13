@@ -11,7 +11,7 @@ Additional controls are provided in the GUI:
 ![WEBVIS_CONTROLS](https://github.com/user-attachments/assets/9ec631fe-ea1f-4b75-a7dd-a2cac5640a8e)
 
 1. Scenario Loader - Opens a file browser for the user to upload their own Scenario file.
-2. Move Counter - Displays the current move of the active Scenario, out of the total number of moves.
+2. Move Counter - Displays the current move of the active Scenario, out of the total number of moves. (Parallel moves and multi-part moves are treated as a single move.)
 3. Animation Settings - Settings for the speed of animation and whether or not animation should automatically continue after a move is completed.
 4. Graphics Controls - Toggles for camera style (perspective vs. orthographic), background color, and lighting ("Fullbright").
 5. Animation Controls - Buttons to move forward or backwards through the move sequence defined in the Scenario file.
@@ -33,11 +33,13 @@ Scenario files are separated into 4 "blocks". Blocks are separated by a single b
 
 4. **Block 4** defines the sequence of moves the modules will follow when animating the Scenario. A move entry consists of 5 comma-separated integer values in the following format:
 
-{Mover ID}, {Anchor Direction Code}, {Delta X}, {Delta X}, {Delta Z}
+[Checkpoint Flag]{Mover ID}, {Anchor Direction Code}, {Delta X}, {Delta X}, {Delta Z}
 
-'Mover ID' refers to which module should move. 'Anchor Direction Code' is an important specifier which determines *how* the module will move. 
+'Mover ID' refers to which module should move. 'Anchor Direction Code' is an important specifier which determines *how* the module will move.
 
-Block 4 is the final block; empty lines will not begin a new block. Instead, empty lines delineate "checkpoints". During animation playback, all moves within a checkpoint sub-block will be played sequentially; when a new checkpoint is reached, animation will automatically pause (unless the "Auto-Animate" setting is enabled).
+The 'Checkpoint Flag' refers to a single '*' character. If absent, this indicates that the move is part of a larger sequence of sub-moves which will collectively be treated as one move. The presence of a '*' character indicates the first move in one of these sequences. During animation, all moves within one of the "checkpoint" sequences will be played sequentially. When a new "checkpoint" is reached, animation will automatically pause (unless the "Auto-Animate" setting is enabled).
+
+Block 4 is the final block; empty lines will not begin a new block. Instead, sequential moves should be separated by new lines. Move definitions which are not separated by empty lines will be treated as **parallel moves**. During animation, parallel moves will animate at the same time.
 
 ## Anchor Direction Codes
 At any point, every module in a valid configuration must be physically connected to at least one other module (via a shared face). Moving a module requires pivoting it about an edge of one of these "anchor" modules. When specifying a move definition in Block 4, the *direction* from the moving module to an anchor module must be given, in the form of an **Anchor Direction Code**. (This is necessary because delta-position alone is not enough to disambiguate how a module should move to its target position.)
@@ -81,7 +83,7 @@ For example: a rhombic dodecahedron module 'R' at <0, -1, 1> is anchored to anot
 ```
 
 ### Example Scenario File
-This is a simple Rhombic Dodecahedron scenario file with only 2 modules and 2 style-groups. Note that in-line comments, beginning with '//', are acceptable in blocks 2-4.
+This is a simple Rhombic Dodecahedron scenario file with only 2 modules and 2 style-groups. Note that in-line comments, beginning with '//', are acceptable in blocks 2-4. This scenario does not contain any parallel moves.
 ```
 Scenario Name
 Scenario Description
@@ -93,35 +95,57 @@ RHOMBIC_DODECAHEDRON
 1, 40,  0,  0,   0   	// Block 3: Module Definitions
 2, 50,  0,  1,   1	// Module ID #2 starts at <0, 1, 1> and belongs to group 50
 
-2, 56,   1,  0, -1 	// Block 4: Move definitions
-2, 45,  -1,  0, -1	// Module ID #2 moves by <-1, 0, -1> using anchor code 45 (-y, -z)
-2, 53,  -1,  0,  1
-2, 15,   1,  0,  1
+*2, 56,   1,  0, -1 	// Block 4: Move definitions
 
-2, 56,   1, -1,  0	// Still Block #4. New "checkpoint" -- all of these moves will be grouped together
-2, 46,   0,  1, -1
-2, 45,   0, -1, -1
-2, 43,  -1,  1,  0
-2, 53,  -1, -1,  0
-2, 13,   0,  1,  1
-2, 15,   0, -1,  1
-2, 16,   1,  1,  0
+ 2, 45,  -1,  0, -1	// Module ID #2 moves by <-1, 0, -1> using anchor code 45 (-y, -z)
 
-2, 56,  -1, -1,  0	// Still Block #4. New "checkpoint"
-2, 16,   1, -1,  0
-2, 26,   1,  1,  0
-2, 46,   0, -1, -1
-2, 42,   0,  1, -1
-2, 43,  -1, -1,  0
-2, 23,  -1,  1,  0
-2, 13,   0, -1,  1
-2, 12,   0,  1,  1
-2, 16,   1, -1,  0
+ 2, 53,  -1,  0,  1
 
-2, 26,   1,  0, -1	// Still Block #4. New "checkpoint"
-2, 42,  -1,  0, -1
-2, 23,  -1,  0,  1
-2, 12,   1,  0,  1
+ 2, 15,   1,  0,  1
+
+*2, 56,   1, -1,  0	// New "checkpoint"
+
+ 2, 46,   0,  1, -1
+
+ 2, 45,   0, -1, -1
+
+ 2, 43,  -1,  1,  0
+
+ 2, 53,  -1, -1,  0
+
+ 2, 13,   0,  1,  1
+
+ 2, 15,   0, -1,  1
+
+ 2, 16,   1,  1,  0
+
+*2, 56,  -1, -1,  0	// New "checkpoint"
+
+ 2, 16,   1, -1,  0
+
+ 2, 26,   1,  1,  0
+
+ 2, 46,   0, -1, -1
+
+ 2, 42,   0,  1, -1
+
+ 2, 43,  -1, -1,  0
+
+ 2, 23,  -1,  1,  0
+
+ 2, 13,   0, -1,  1
+
+ 2, 12,   0,  1,  1
+
+ 2, 16,   1, -1,  0
+
+ 2, 26,   1,  0, -1	// New "checkpoint"
+
+ 2, 42,  -1,  0, -1
+
+ 2, 23,  -1,  0,  1
+
+ 2, 12,   1,  0,  1
 ```
 
 # Exporting SVGs
