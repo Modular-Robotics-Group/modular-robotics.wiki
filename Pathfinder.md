@@ -143,5 +143,19 @@ The pathfinder can utilize several command line arguments. Though no arguments a
  - `-F <Path>` Specify the file to use for the final state definition
  - `-e <Path>` Specify the scenario file to be exported
  - `-a <Path>` Specify the analysis file to be exported
+ - `-s <Search Method>` Specify the search method to be used
+ - `-h <Heuristic>` Specify the heuristic to be used (if applicable)
+##### Search Methods
+The `-s` command line argument requires you to specify a search method, of which there are two available.
+- `BFS` or `bfs`
+- `A*` or `a*`
+In the absence of the `-s` argument Pathfinder will use A* by default.
+##### Heuristics
+If you are using A*, there are a variety of heuristics to choose from. To select a heuristic you will need to use the `-h` command line argument, with one of the following arguments:
+- "Symmetric Difference" or SymDiff, heuristic is based on the number of modules not in a desired position. Not super effective as a heuristic but very easy to prove admissibility.
+- Manhattan, heuristic is based on the Manhattan distance between the current configuration's center of mass and the desired configuration's center of mass.
+- Chebyshev, heuristic works the same way as the Manhattan heuristic except it uses Chebyshev distance instead.
+- "Nearest Chebyshev", heuristic is the sum of the Chebyshev distance of each module to the nearest desired position.
+- MRSH-1, this heuristic uses move data to create a cache which allows each module to get very good information about their best-case distance from the nearest desired position. MRSH stands for Modular Robotic System Heuristic.
 #### Execution
 To run the program, simply navigate to your build directory (if built using CMake) or to the pathfinder directory (if built using the makefile) and run `./Pathfinder`, with as many command line arguments as necessary. At this point the program is fairly hands-off, it'll perform a search of adjacent configurations until it either reaches the desired state as defined by the final state file or exhausts the BFS tree (meaning the desired state cannot be reached given the defined moves). If a path to the desired state was found, a scenario file will be produced to be displayed by the [Visualizer](https://github.com/Modular-Robotics-Group/modular-robotics/wiki/WebVis).
