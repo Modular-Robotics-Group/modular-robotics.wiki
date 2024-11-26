@@ -13,6 +13,15 @@ The pathfinder program (also referred to as the search program or BFS program) i
 * [Nlohmann's JSON library](https://github.com/nlohmann/json) (JSON Handling)
 * [Boost](https://www.boost.org/users/download/) (Used for dynamically linking properties)
 
+When installing dependencies, it is best to use a package manager to ensure that CMake can properly find them. The recommended managers are as follows:
+* MacOS: `brew`
+* Linux: `apt`
+* Windows: `vcpkg`
+
+Other managers may also work but haven't been tested. 
+
+On Windows an additional dependency is required in order for the command-line arguments to work; This dependency can be installed with `$ vcpkg install getopt-win32`.
+
 ## Usage
 Prior to running the program, JSON files will be needed to define moves that modules can make and the initial and final states. A couple move definitions are included in the repository and can be found in the Moves and Moves-Disabled directories.
 
@@ -116,7 +125,7 @@ To compile using CMake, first make sure that you have installed the [dependencie
 ```bash
 $ mkdir ./cmake-build
 ```
-Once a build directory has been created, specify the current working directory as the source directory and the newly created directory as the build directory.
+Once a build directory has been created, specify the current working directory as the source directory and the newly created directory as the build directory. **If dependencies were installed using vcpkg**, you will also need to set the toolchain to vcpkg by adding `-DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake"` after `-B`. (note: The path to `vcpkg.cmake` may be different on your system)
 ```bash
 $ cmake -S . -B ./cmake-build
 ```
@@ -143,12 +152,14 @@ The pathfinder can utilize several command line arguments. Though no arguments a
  - `-F <Path>` Specify the file to use for the final state definition
  - `-e <Path>` Specify the scenario file to be exported
  - `-a <Path>` Specify the analysis file to be exported
+ - `-m <Path>` Specify the directory to load moves from
  - `-s <Search Method>` Specify the search method to be used
  - `-h <Heuristic>` Specify the heuristic to be used (if applicable)
 ##### Search Methods
-The `-s` command line argument requires you to specify a search method, of which there are two available.
-- `BFS` or `bfs`
-- `A*` or `a*`
+The `-s` command line argument requires you to specify a search method, of which there are three available.
+- `BFS` or `bfs` for basic breadth-first search
+- `BDBFS` or `bdbfs` for bi-directional breadth-first search
+- `A*` or `a*` for A* search
 In the absence of the `-s` argument Pathfinder will use A* by default.
 ##### Heuristics
 If you are using A*, there are a variety of heuristics to choose from. To select a heuristic you will need to use the `-h` command line argument, with one of the following arguments:
@@ -158,4 +169,4 @@ If you are using A*, there are a variety of heuristics to choose from. To select
 - "Nearest Chebyshev", heuristic is the sum of the Chebyshev distance of each module to the nearest desired position.
 - MRSH-1, this heuristic uses move data to create a cache which allows each module to get very good information about their best-case distance from the nearest desired position. MRSH stands for Modular Robotic System Heuristic.
 #### Execution
-To run the program, simply navigate to your build directory (if built using CMake) or to the pathfinder directory (if built using the makefile) and run `./Pathfinder`, with as many command line arguments as necessary. At this point the program is fairly hands-off, it'll perform a search of adjacent configurations until it either reaches the desired state as defined by the final state file or exhausts the BFS tree (meaning the desired state cannot be reached given the defined moves). If a path to the desired state was found, a scenario file will be produced to be displayed by the [Visualizer](https://github.com/Modular-Robotics-Group/modular-robotics/wiki/WebVis).
+To run the program, simply navigate to your build directory and run `./Pathfinder`, with as many command line arguments as necessary. At this point the program is fairly hands-off, it'll perform a search of adjacent configurations until it either reaches the desired state as defined by the final state file or exhausts the search tree (meaning the desired state cannot be reached given the defined moves). If a path to the desired state was found, a scenario file will be produced to be displayed by the [Visualizer](https://github.com/Modular-Robotics-Group/modular-robotics/wiki/WebVis).
