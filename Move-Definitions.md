@@ -56,3 +56,31 @@ The `permGen` value will generate $n!*2^n$ moves from a single definition if set
 
 ### move/animSeq:
 The `animSeq` array contains a sequence of animation definitions to make exporting to the [Visualizer](https://github.com/gShahr/modular-robotics/wiki/Visualization-Tool) easy. Something worth noting is that in move definitions, the origin is in the top left, not the bottom left, so positive-y is downwards.
+
+# Animation Strings
+When filling out the `animSeq` array, strings are used to describe which animation to use for the move alongside an offset. This section exists to keep track of which strings correspond to each animation.
+- `"slide"`: A general slide move. This animation simply slides the module to the offset position.
+- Corner slide moves. These moves function as if they were split into two general slide moves, moving along a prioritized axis first before continuing to slide the their desired position.
+  - `"x-slide"`: X-Slide: Prioritizes sliding along the x-axis
+  - `"y-slide"`: Y-Slide: Prioritizes sliding along the y-axis
+  - `"z-slide"`: Z-Slide: Prioritizes sliding along the z-axis
+- Pivot moves. These moves are described by the direction the pivoting module treats as an "anchor"; To get a feel for how it works, imagine if a module was pivoting from the module below it, this would be a `"pivot-y"` move.
+  - `"pivot+x"`
+  - `"pivot+y"`
+  - `"pivot+z"`
+  - `"pivot-x"`
+  - `"pivot-y"`
+  - `"pivot-z"`
+- Rhombic dodecahedron moves. These moves are described in a similar manner to pivot moves, but using the checkerboard lattice for rhombic dodecahedra, which makes things a bit more complicated since there are 12 different positions which a module can treat as an anchor.
+  - `"rd+x+y"`
+  - `"rd+x-y"`
+  - `"rd-x+y"`
+  - `"rd-x-y"`
+  - `"rd+x+z"`
+  - `"rd+x-z"`
+  - `"rd-x+z"`
+  - `"rd-x-z"`
+  - `"rd+y+z"`
+  - `"rd+y-z"`
+  - `"rd-y+z"`
+  - `"rd-y-z"`
