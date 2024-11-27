@@ -135,7 +135,6 @@ Due to the time-complexity of shortest-path algorithms, in many places preproces
  - `MODULEMANAGER_DATA_STORAGE`: This directive controls how module data is represented. There are currently two supported representations: `MM_DATA_FULL` represents the modules using a complete copy of the module's coordinates and properties, and `MM_DATA_INT64` represents them using a 64-bit integer. Integer representation can only be used if the module's properties can be represented flawlessly using no more than 40 bits. Additionally, integer representation limits the valid space for a module to fall within (0, 0, 0) and (255, 255, 255). Default value: `MM_DATA_FULL`
 
 ### Compiling
-#### CMake
 To compile using CMake, first make sure that you have installed the [dependencies](https://github.com/gShahr/modular-robotics/wiki/Pathfinder/#dependencies). Once the dependencies are installed, navigate to the root directory of the project; The CMakeLists.txt file should be present here. To keep things tidy, it is recommended that you create a separate build directory.
 ```bash
 $ mkdir ./cmake-build
@@ -148,12 +147,10 @@ The executable can now be built like so:
 ```bash
 $ cmake --build ./cmake-build --target Pathfinder
 ```
-#### Makefile
-If you are on Windows, it may be possible to utilize the provided makefile to build an executable. To do so simply run `make` in the pathfinder directory.
 
 ### Compiling Properties
 Module properties are compiled separately as shared libraries and dynamically linked at runtime. This section will describe how to build the color property. For instructions on how to build your own custom properties, see the associated [wiki page](https://github.com/Modular-Robotics-Group/modular-robotics/wiki/Custom-Properties).
-#### CMake
+
 After CMake is set up as described in the [previous section](https://github.com/gShahr/modular-robotics/wiki/Pathfinder/#Compiling), the color property can be built:
 ```bash
 $ cmake --build ./cmake-build --target ColorPropertyLib
