@@ -168,10 +168,11 @@ The pathfinder can utilize several command line arguments. Though no arguments a
  - `-s <Search Method>` Specify the search method to be used
  - `-h <Heuristic>` Specify the heuristic to be used (if applicable)
 ##### Search Methods
-The `-s` command line argument requires you to specify a search method, of which there are three available.
+The `-s` command line argument requires you to specify a search method, of which there are four available.
 - `BFS` or `bfs` for basic breadth-first search
 - `BDBFS` or `bdbfs` for bi-directional breadth-first search
 - `A*` or `a*` for A* search
+- `BDA*` or `bda*` for bi-directional A* search
 In the absence of the `-s` argument Pathfinder will use A* by default.
 ##### Heuristics
 If you are using A*, there are a variety of heuristics to choose from. To select a heuristic you will need to use the `-h` command line argument, with one of the following arguments:
