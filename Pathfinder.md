@@ -9,6 +9,17 @@ The pathfinder program (also referred to as the search program or BFS program) i
   * Properties such as color can be applied to modules, allowing for cases with more complex restrictions to be examined.
 * Support for cube and rhombic dodecahedron modules
 
+### Web vs. Desktop versions
+Pathfinder is available both online through [MRWT](https://modular-robotics-group.github.io/modular-robotics/WebVis/index.html) and as a desktop program. The online version is more convenient since there is no need to compile it, but since it operates within a web environment it is a bit slower and limited to only 4GiB of memory. The desktop version is also much more extensible, and can make use of advanced user-compiled properties.
+
+For the most part, the web version should be sufficient for the tasks we had in mind when designing the system. Compiling the desktop version is a sensible option if:
+- The web version doesn't have enough memory to find a path
+- You want to use any of the following features:
+  - Custom move definitions
+  - Custom adjacency rules
+  - Custom module properties (e.g. orientation)
+  - Experimental features such as parallel pathfinding or bi-directional A*
+
 ## Dependencies
 * [Nlohmann's JSON library](https://github.com/nlohmann/json) (JSON Handling)
 * [Boost](https://www.boost.org/users/download/) (Used for dynamically linking properties)
