@@ -184,6 +184,7 @@ The `-s` command line argument requires you to specify a search method, of which
 - `BDBFS` or `bdbfs` for bi-directional breadth-first search
 - `A*` or `a*` for A* search
 - `BDA*` or `bda*` for bi-directional A* search
+
 In the absence of the `-s` argument Pathfinder will use A* by default.
 ##### Heuristics
 If you are using A*, there are a variety of heuristics to choose from. To select a heuristic you will need to use the `-h` command line argument, with one of the following arguments:
