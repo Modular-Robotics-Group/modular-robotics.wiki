@@ -170,3 +170,43 @@ Useful tools and tips for cleanup in Inkscape:
 3. 'Shape Builder Tool'. Selecting a number of paths and then clicking the 'Shape Builder Tool' will allow you to selectively combine the paths into the desired configuration; so you can trim undesired edges, combine triangles, and fix occlusion issues.
 
 [Click here](https://www.youtube.com/watch?v=KXk2geMqiJg) for a reference video on how to export and cleanup an SVG.
+
+# Technical Details
+
+WebVis uses [Three.js](https://threejs.org/), a 3D graphics library for Javascript built on top of WebGL.
+
+****main.js**** is the script file which is actually included on the webpage. It sets up the Three.js scene, initializes several global variables, and starts the main animation loop ``animate()``. 
+
+## Modules
+
+****Module.js**** contains a class definition for Modules. The Module constructor loads the module geometry and texture into a Three.js __mesh__ (using the helper function ``_createModuleMesh``), stores the module in a global list of Modules (__gModules__), and adds the Module to the Three.js scene (__gScene__). Note that the Module mesh is installed as the child of an invisible, non-rotating parent mesh. The parent mesh stores the actual location of the Module in world space, so that the child mesh remains in a convenient local space for performing rotations and pivots.
+
+The geometry data (vertices and texture uv mappings) for the different module types is stored in ****ModuleGeometries.js****; this script uses this data to construct Three.js __BufferGeometry__ objects for the different module types, which are used when constructing the Module meshes. Also contained in this file is a helper struct, __ModuleData__, which just contains quick-reference geometric properties of each module type, used for performing animations.
+
+Lastly, ****ModuleMaterials.js**** contains Three.js __Material__ constructors for use with the Module meshes.
+
+## Moves & Animations
+
+****Move.js**** contains a class definition for Moves. "Moves" are defined in block 4 of [Scenario files](https://github.com/Modular-Robotics-Group/modular-robotics/wiki/WebVis#scenario-file-specification). When a Scenario file is loaded, all of the move definitions from block 4 are used to construct a single global __MoveSetSequence__, which contains the ordered list of Moves that the Scenario encodes. (Actually, it contains __MoveSet__'s -- a MoveSet nominally contains just a single move, but MAY contain several moves which execute in parallel).
+
+The full hierarchy looks like so:
+1. A single __MoveSetSequence__, which contains an ordered list of... 
+2. MoveSet objects, which contain 1 or more...
+3. Moves, which specify how the object should animate by giving it several "keyframes" in the form of...
+4. "Steps", which give low-level animation details (rotation axis and pre-/post-translation vectors) for the motion.
+
+The steps are constructed automatically when Moves are loaded from a Scenario file, using __Move.constructStandardStep()__ for cube and RD moves; __Move.constructCornerSlideSteps()__ for special-case cube sliding movements; and __Move.constructCatomSteps()__ for catom moves. The code contains detailed comments on how these constructions are performed.
+
+Animating a Module involves 3 steps: a pre-translation, rotation, and post-translation. In modular robotics, our animations typically involve pivoting the module about one of its edges. In the pre-translation step, the module is translated (in local space) so that the pivoting edge intersects the local origin. In the rotation step, the module is rotated about the axis specified by the edge. Finally, the post-translation step simply "un-does" the pre-translation step. All of these are matrix operations on the Module mesh: ``Move.animateMove() -> Move._pivotAnimate()`` contains the core logic for performing these operations and calculating a final transformation matrix for the mesh on each animation frame.
+
+Putting it all together:
+1. ``main.js -> animate()`` is called on each frame.
+2. A variable, __currentAnimProgress__, stores the progress through the CURRENT MoveSet being executed (from 0.0 to 1.0).*
+3. For each Move in the current MoveSet, ``Module.animateMove()`` is called to update the respective module's mesh.
+4. The scene is rendered.
+
+*Note: when currentAnimProgress exceeds 1.0, ``Module.finishMove()`` is called, which updates the position of the Module's parent mesh and updates the Module's __cumulative rotation matrix__ (a pre-transform for the mesh which helps keep the module's textures properly aligned). In addition, the variable is reset to 0.0 and the next MoveSet is loaded from the global MoveSetSequence.
+
+# User & GUI
+
+User.js, GUI.js
